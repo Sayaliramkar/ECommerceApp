@@ -132,42 +132,36 @@ const verifyStripe = async(req, res) => {
 // Placing order using Razorpay method
 const placeOrderRazorpay = async (req, res) => {
   try {
-     const {userId, items, amount, address} = req.body
+    const { userId, items, amount, address } = req.body;
 
-     
-        const orderData = {
-            userId,
-            items,
-            amount,
-            paymentMethod : "Razorpay",
-            address,
-            payment : false,
-            date : Date.now()
-        }
-        
-        const newOrder = new orderModel(orderData)
-        await newOrder.save()
+    const orderData = {
+      userId,
+      items,
+      amount,
+      paymentMethod: "Razorpay",
+      address,
+      payment: false,
+      date: Date.now()
+    };
 
-        const options = {
-          amount : amount * 100,
-          currency: currency.toUpperCase(),
-          receipt : newOrder._id.toString()
-        }
+    const newOrder = new orderModel(orderData);
+    await newOrder.save();
 
-        await razorpayInstance.orders.create(options, (error, order)=> {
-          if(error) {
-            console.log(error)
-            return res.json({success: false, message: error})
-          } 
-          res.json({success: true, order})
-        })
+    const options = {
+      amount: Math.round(amount * 100),
+      currency: "INR",
+      receipt: newOrder._id.toString()
+    };
+
+    const order = await razorpayInstance.orders.create(options);
+
+    res.json({ success: true, order });
 
   } catch (error) {
-    console.log(error)
-    res.json({success:false, message:error.message})
+    console.log("Razorpay Order Error:", error);
+    res.json({ success: false, message: error.message });
   }
-    
-}
+};
 
 const verifyRazorpay = async (req, res) => {
   try {
