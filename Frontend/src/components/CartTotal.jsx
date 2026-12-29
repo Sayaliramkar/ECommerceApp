@@ -4,7 +4,7 @@ import Title from './Title';
 
 const CartTotal = () => {
 
-    const {currency, delevery_fee,getCartAmmount} = useContext(ShopContext);
+    const {currency, delivery_fee,getCartAmmount} = useContext(ShopContext);
   return (
     <div className='w-full'>
         <div className='text-2xl'>
@@ -19,12 +19,12 @@ const CartTotal = () => {
             <hr />
             <div className='flex justify-between'>
                 <p>Shipping Fee</p>
-                <p>{currency} {delevery_fee}.00</p>
+                <p>{currency} {delivery_fee}.00</p>
             </div>
             <hr />
             <div className='flex justify-between'>
                 <b>Total</b>
-                <b>{currency} {getCartAmmount() === 0 ? 0 : getCartAmmount() + delevery_fee}.00</b>
+                <b>{currency} {getCartAmmount() === 0 ? 0 : getCartAmmount() + delivery_fee}.00</b>
             </div>
         </div>
     </div>

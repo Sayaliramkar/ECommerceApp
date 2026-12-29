@@ -1,14 +1,12 @@
 import mongoose from "mongoose";
 
 const connectDB = async () => {
-
-    mongoose.connection.on('connected', () => {
+    try {
+        await mongoose.connect(process.env.MONGODB_URL);
         console.log("DB Connected");
-        
-    })
-   
-    await mongoose.connect(`${process.env.MONGODB_URL}/e-commerce`)
-
-}
+    } catch (error) {
+        console.log("MongoDB connection error:", error.message);
+    }
+};
 
 export default connectDB;
